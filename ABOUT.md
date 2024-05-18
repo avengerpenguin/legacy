@@ -1,6 +1,6 @@
 # Legacy
 
-Never be forgotten. 
+Never be forgotten.
 
 ## Concepts
 
@@ -43,7 +43,7 @@ bolstered by secretly influencing other soldiers to join you in a coup d'état
 of the ruling power.
 * Mage Knight (Strength-Magic) -- You are able to use great magic to seek out
 and control dragons in order to slay them and become a hero.
-* Dark Knight (Strength-Shadow) 
+* Dark Knight (Strength-Shadow)
 * ? (Strength-Wealth) -- Profits from war?
 * ? (Strength-Knowledge)
 * Revolutionary Leader (Charm-Strength) -- You are an political opponent to the
@@ -94,7 +94,7 @@ and use them to threaten the whole world.
 Objective
 ---------
 
-* Win by mastering a character trait and then creating three events 
+* Win by mastering a character trait and then creating three events
 
 
 Gameplay
@@ -104,4 +104,3 @@ Gameplay
 
 Ending the Game
 ---------------
-

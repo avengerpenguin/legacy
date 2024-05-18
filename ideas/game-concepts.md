@@ -11,7 +11,7 @@ are kept in hands unless they say you must resolve them as you draw them.
 
 When a player plays a card, it might be to discard it for a one-off benefit
 that lasts for their turn only or it may be placed in front of them to give
-a continuous benefit throughout the rest of the game (or until they must 
+a continuous benefit throughout the rest of the game (or until they must
 remove it for any reason).
 
 Cards played in front of players may be placed face-up or face-down.
@@ -93,4 +93,3 @@ in front of them and for the rest of the game is known as a warrior (cards
 that have effects on warriors will now apply to them).
 
 ### Specialist Roles
-
