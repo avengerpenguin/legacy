@@ -117,14 +117,12 @@ Requirements:
 "Prevention":
   extends: Text
   y: += 200
-
 #OneshotBonusType:
 #  extends: OneshotBonus
 #  x: 405
 #  y: -= 5
 #  width: 50
 #  height: 50
-
 
 #FixtureBonusType:
 #  extends: FixtureBonus

@@ -6,7 +6,7 @@ cache: bundler # cache bundled gems from build to build
 
 branches:
   only:
-  - master
+    - master
 
 addons:
   apt:
