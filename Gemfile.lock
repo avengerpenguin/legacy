@@ -1,6 +1,34 @@
+GIT
+  remote: https://github.com/andymeneely/squib.git
+  revision: 6c1c01bec16c7906a93d2c3cd13f8dae3f51c251
+  ref: 6c1c01bec16c7906a93d2c3cd13f8dae3f51c251
+  specs:
+    squib (0.20.0a)
+      abbrev
+      bigdecimal
+      cairo (~> 1.18)
+      classy_hash (= 1.0.0)
+      csv
+      gio2 (~> 4.3)
+      gobject-introspection (~> 4.3)
+      highline (= 2.1.0)
+      logger
+      mercenary (= 0.4.0)
+      nokogiri (~> 1.19)
+      ostruct (~> 0.6)
+      pango (~> 4.3)
+      rainbow (~> 3.1)
+      roo (~> 3.0)
+      rsvg2 (~> 4.3)
+      ruby-progressbar (~> 1.13)
+      rubygems-requirements-system
+
 GEM
   remote: https://rubygems.org/
   specs:
+    abbrev (0.1.2)
+    base64 (0.3.0)
+    bigdecimal (4.1.4)
     cairo (1.18.5)
       pkg-config (>= 1.2.2)
       red-colors
@@ -8,7 +36,8 @@ GEM
       cairo (>= 1.16.2)
       glib2 (= 4.4.0)
     classy_hash (1.0.0)
-    coderay (1.1.1)
+    coderay (1.1.3)
+    csv (3.4.0)
     ffi (1.14.2)
     fiddle (1.1.9)
     formatador (0.2.5)
@@ -37,10 +66,10 @@ GEM
       rake
     highline (2.1.0)
     json (3.3.2)
-    listen (3.1.5)
+    listen (3.0.8)
       rb-fsevent (~> 0.9, >= 0.9.4)
       rb-inotify (~> 0.9, >= 0.9.7)
-      ruby_dep (~> 1.2)
+    logger (1.7.0)
     lumberjack (1.0.11)
     matrix (0.4.3)
     mercenary (0.4.0)
@@ -48,55 +77,44 @@ GEM
     mini_portile2 (2.8.9)
     native-package-installer (1.1.9)
     nenv (0.3.0)
-    nokogiri (1.19.5)
+    nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
     notiffany (0.1.1)
       nenv (~> 0.1)
       shellany (~> 0.0)
+    ostruct (0.6.3)
     pango (4.4.0)
       cairo-gobject (= 4.4.0)
       gobject-introspection (= 4.4.0)
     pkg-config (1.6.8)
-    pry (0.10.4)
+    pry (0.11.0)
       coderay (~> 1.1.0)
       method_source (~> 0.8.1)
-      slop (~> 3.4)
     racc (1.8.1)
     rainbow (3.1.1)
-    rake (12.3.3)
+    rake (13.4.2)
     rb-fsevent (0.9.8)
     rb-inotify (0.9.8)
       ffi (>= 0.5.0)
     red-colors (0.5.0)
       json
       matrix
-    roo (2.10.1)
+    roo (3.0.0)
+      base64 (~> 0.2)
+      csv (~> 3)
+      logger (~> 1)
       nokogiri (~> 1)
-      rubyzip (>= 1.3.0, < 3.0.0)
+      rubyzip (>= 3.0.0, < 4.0.0)
     rsvg2 (4.4.0)
       cairo-gobject (= 4.4.0)
       gdk_pixbuf2 (= 4.4.0)
       rake
     ruby-progressbar (1.13.0)
-    ruby_dep (1.5.0)
-    rubyzip (1.3.0)
+    rubygems-requirements-system (0.2.1)
+    rubyzip (3.10.2)
     shellany (0.0.1)
-    slop (3.6.0)
-    squib (0.19.0)
-      cairo (~> 1.17, >= 1.17.8)
-      classy_hash (= 1.0.0)
-      gio2 (~> 4.1, >= 4.1.2)
-      gobject-introspection (~> 4.1, >= 4.1.2)
-      highline (= 2.1.0)
-      mercenary (= 0.4.0)
-      nokogiri (~> 1.14, >= 1.14.2)
-      pango (~> 4.1, >= 4.1.2)
-      rainbow (~> 3.1)
-      roo (~> 2.9)
-      rsvg2 (~> 4.1, >= 4.1.2)
-      ruby-progressbar (~> 1.11)
-    thor (0.19.4)
+    thor (1.5.0)
 
 PLATFORMS
   ruby
@@ -105,7 +123,11 @@ DEPENDENCIES
   guard
   guard-rake
   rake
-  squib
+  rubyzip (>= 3.4.0, < 4)
+  squib!
+
+RUBY VERSION
+   ruby 3.3.14p208
 
 BUNDLED WITH
    2.3.27

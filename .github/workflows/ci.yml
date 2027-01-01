@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build cards and index
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BUNDLE_FROZEN: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install native rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            build-essential pkg-config libcairo2-dev libglib2.0-dev \
+            libgirepository1.0-dev libpango1.0-dev librsvg2-dev libgdk-pixbuf-2.0-dev
+
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.3.14'
+          bundler: '2.3.27'
+
+      - name: Install locked gems
+        run: bundle _2.3.27_ install --jobs 3
+
+      # The normal build fetches the public Google Sheets CSV before rendering.
+      - name: Run the full build
+        run: bundle _2.3.27_ exec rake
+
+      - name: Verify generated output
+        shell: bash
+        run: |
+          shopt -s nullglob
+          sheets=(_output/*.png)
+          if [[ ! -s _output/index.html || ${#sheets[@]} -eq 0 ]]; then
+            echo 'Expected an HTML index and at least one PNG sheet in _output.' >&2
+            exit 1
+          fi
+          for sheet in "${sheets[@]}"; do
+            if [[ ! -s "$sheet" ]]; then
+              echo "Generated sheet is empty: $sheet" >&2
+              exit 1
+            fi
+          done

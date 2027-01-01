@@ -4,7 +4,7 @@ require 'open-uri'
 
 def get_from_google(sheet_gid)
   google_sheet_id = '1UbQaWcCSOdeHLwQfvljuDZiQwUvRZ1Wjuvg1YPRqyos'
-  buffer = open("https://docs.google.com/spreadsheets/d/#{google_sheet_id}/export?format=csv&gid=#{sheet_gid}").read
+  buffer = URI.open("https://docs.google.com/spreadsheets/d/#{google_sheet_id}/export?format=csv&gid=#{sheet_gid}", &:read)
   Squib.csv data: buffer
 end
 
